@@ -230,6 +230,16 @@ const DocSearch = {
         this.setupContentObserver();
         this.setupHashScrollListener();
         this.setupKeyboardShortcut();
+
+        if (window.matchMedia('(min-width: 769px)').matches) {
+            this.ensureInitialized();
+        }
+
+        window.matchMedia('(min-width: 769px)').addEventListener('change', (e) => {
+            if (e.matches) {
+                this.ensureInitialized();
+            }
+        });
     },
 
     /**
