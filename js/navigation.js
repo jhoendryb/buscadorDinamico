@@ -23,6 +23,15 @@ const Navigation = {
             this.bindSearchEvents();
         }
 
+        const headerCenter = this.searchContainer?.parentElement;
+        if (headerCenter) {
+            headerCenter.addEventListener('click', (e) => {
+                if (this.mediaQuery.matches && this.isSearchOpen && e.target === headerCenter) {
+                    this.closeSearch();
+                }
+            });
+        }
+
         this.mediaQuery = window.matchMedia('(max-width: 768px)');
 
         this.bindEvents();
@@ -173,6 +182,9 @@ const Navigation = {
             this.sidebar.classList.remove('open');
             this.overlay.classList.remove('visible');
             document.body.style.overflow = '';
+            if (this.isSearchOpen) {
+                this.closeSearch();
+            }
         }
     },
 

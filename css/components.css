@@ -479,3 +479,7 @@
     text-overflow: ellipsis;
     padding-left: 0;
 }
+
+.mobile-search-back {
+    display: none;
+}
