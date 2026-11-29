@@ -99,6 +99,19 @@ const Navigation = {
         const headerCenter = this.searchContainer?.parentElement;
         if (headerCenter) {
             headerCenter.classList.add('search-open');
+
+            const inputSearch = headerCenter.querySelector('.input-search');
+            if (inputSearch && !inputSearch.querySelector('.mobile-search-back')) {
+                const backBtn = document.createElement('button');
+                backBtn.className = 'mobile-search-back';
+                backBtn.setAttribute('aria-label', 'Cerrar búsqueda');
+                backBtn.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>`;
+                backBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    this.closeSearch();
+                });
+                inputSearch.insertBefore(backBtn, inputSearch.firstChild);
+            }
         }
 
         // Initialize search component when container becomes visible
